@@ -1,0 +1,62 @@
+platos = {
+    "tortilla": {"precio": 6.50, "alergenos": ["huevo"]},
+    "pizza": {"precio": 10.00, "alergenos": ["gluten", "leche"]},
+    "ensalada": {"precio": 5.25, "alergenos": []}
+}
+
+rol = input("¿Eres cliente o jefe? ").strip().lower()
+
+while True:
+    print("\n1. Consultar un plato")
+    if rol == "jefe":
+        print("2. Añadir un plato")
+    print("0. Salir")
+
+    opcion = input("Elige una opción: ")
+
+    if opcion == "1":
+        consulta = input("Nombre del plato: ").strip().lower()
+
+        if consulta in platos:
+            datos = platos[consulta]
+            print(f"Precio: {datos['precio']:.2f} €")
+
+            if datos["alergenos"]:
+                print("Alérgenos:", ", ".join(datos["alergenos"]))
+            else:
+                print("No hay alérgenos registrados.")
+        else:
+            print("Ese plato no está en el menú.")
+
+    elif opcion == "2" and rol == "jefe":
+        nombre = input("Nombre del nuevo plato: ").strip().lower()
+
+        if nombre in platos:
+            print("Ese plato ya existe.")
+            continue
+
+        try:
+            precio = float(input("Precio: "))
+            alergenos = input(
+                "Alérgenos separados por comas (o deja vacío): "
+            )
+            lista_alergenos = [
+                alergeno.strip()
+                for alergeno in alergenos.split(",")
+                if alergeno.strip()
+            ]
+
+            platos[nombre] = {
+                "precio": precio,
+                "alergenos": lista_alergenos
+            }
+            print(f"Se ha añadido {nombre} al menú.")
+
+        except ValueError:
+            print("El precio debe ser un número.")
+
+    elif opcion == "0":
+        break
+
+    else:
+        print("Opción no válida.")
