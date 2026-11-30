@@ -2,6 +2,7 @@
 Repositorio creado para una actividad de la asignatura Complementos de Telemática del Máster de Ingeniería de Telecomunicaciones
 
 Andrea Sanz Chamorro
+
 Este script almacena un diccionario con distintos platos de un restaurante como clave, y su precio y alérgenos cuando lo consultas. 
 Una vez lo ejecutas se te preguntará si eres jefe o cliente. El jefe puede añadir y consultar platos, el cliente sólo puede consultar platos.
 También tienes la opción de salir y el programa terminará de ejecutarse.
